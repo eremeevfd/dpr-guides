@@ -1,0 +1,5 @@
+# Christmas lottery winning numbers, oldest first.
+# Add each new number on its own line at the bottom. Lines starting with # are ignored,
+# so you can mark days, e.g. "# 2026-12-13".
+7
+14

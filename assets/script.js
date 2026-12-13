@@ -1384,31 +1384,32 @@
     renderProbability();
   }
 
-  // Halloween lottery log: numbers live in assets/halloween-lottery.txt, one per line
-  var lotterySummary = document.getElementById("lotterySummary");
-  if (lotterySummary) {
-    var lotteryDraws = document.getElementById("lotteryDraws");
-    var lotteryTableBody = document.querySelector("#lotteryTable tbody");
+  // Lottery logs: numbers live in a text file, one per line (see assets/*-lottery.txt)
+  function setupLottery(file, ids) {
+    var lotterySummary = document.getElementById(ids.summary);
+    if (!lotterySummary) return;
+    var lotteryDraws = document.getElementById(ids.draws);
+    var lotteryTableBody = document.querySelector("#" + ids.table + " tbody");
 
-    fetch("assets/halloween-lottery.txt", { cache: "no-cache" })
+    fetch(file, { cache: "no-cache" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.text();
       })
       .then(function (text) {
-        // Ignore comments and anything that isn't a whole number (e.g. a pasted "halloween lottery" title)
+        // Ignore comments and anything that isn't a whole number (e.g. a pasted title)
         var draws = text.split("\n")
           .map(function (line) { return line.trim(); })
           .filter(function (line) { return /^\d+$/.test(line); })
           .map(Number);
-        renderLottery(draws);
+        renderLottery(draws, lotterySummary, lotteryDraws, lotteryTableBody);
       })
       .catch(function () {
         lotterySummary.textContent = "Couldn't load the lottery numbers. Try reloading the page.";
       });
   }
 
-  function renderLottery(draws) {
+  function renderLottery(draws, lotterySummary, lotteryDraws, lotteryTableBody) {
     if (!draws.length) {
       lotterySummary.textContent = "No numbers logged yet.";
       return;
@@ -1443,4 +1444,7 @@
       lotteryTableBody.appendChild(tr);
     }
   }
+
+  setupLottery("assets/halloween-lottery.txt", { summary: "lotterySummary", draws: "lotteryDraws", table: "lotteryTable" });
+  setupLottery("assets/christmas-lottery.txt", { summary: "christmasSummary", draws: "christmasDraws", table: "christmasTable" });
 })();
