@@ -50,6 +50,7 @@
     <a href="#soul-awakening">Soul Awakening</a>
     <a href="#soul-spawner">Soul Spawner</a>
     <a href="#halloween-lottery">Halloween Lottery</a>
+    <a href="#christmas-lottery">Christmas Lottery</a>
     <p class="sidebar-label">Tools</p>
     <a href="#roblox-username-lookup">Roblox Username Lookup</a>
     <a href="#relic-odds-calc">Relic Drop Odds</a>
@@ -623,6 +624,21 @@
       <h3>How Often Each Number Won</h3>
       <div class="table-scroll">
         <table class="tool-table" id="lotteryTable">
+          <thead><tr><th>Number</th><th>Wins</th><th>Share</th><th>Last Won</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="tool-note">Last Won counts draws back: 1 is the latest draw. A number that has won more so far isn't more likely to win next: each draw is a fresh pick.</p>
+    </section>
+
+    <section id="christmas-lottery" class="card">
+      <h2>Christmas Lottery <span class="tag">NEW</span></h2>
+      <p>Winning numbers so far, oldest first. New numbers are added every day.</p>
+      <p class="lottery-summary" id="christmasSummary">Loading&hellip;</p>
+      <ol class="lottery-draws" id="christmasDraws"></ol>
+      <h3>How Often Each Number Won</h3>
+      <div class="table-scroll">
+        <table class="tool-table" id="christmasTable">
           <thead><tr><th>Number</th><th>Wins</th><th>Share</th><th>Last Won</th></tr></thead>
           <tbody></tbody>
         </table>
